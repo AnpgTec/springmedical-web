@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { articles } from "@/content/knowledge/articles";
-import { treatments } from "@/content/treatments/catalog";
+import { isTreatmentHidden, treatments } from "@/content/treatments/catalog";
 import { treatmentCategories } from "@/content/treatments/categories";
 import { locales } from "@/lib/i18n";
 
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
       });
     }
-    for (const t of treatments) {
+    for (const t of treatments.filter((item) => !isTreatmentHidden(item))) {
       entries.push({
         url: `${site}/${locale}/treatments/${t.slug}`,
         changeFrequency: "monthly",

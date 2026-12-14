@@ -8,6 +8,7 @@ import { t } from "@/content/i18n/ui";
 import { getCategory, treatmentCategories } from "@/content/treatments/categories";
 import {
   getTreatment,
+  isTreatmentHidden,
   treatments,
   type Treatment,
 } from "@/content/treatments/catalog";
@@ -17,7 +18,7 @@ import { href } from "@/lib/paths";
 export function generateStaticParams() {
   const slugs = [
     ...treatmentCategories.map((c) => c.id),
-    ...treatments.map((tr) => tr.slug),
+    ...treatments.filter((tr) => !isTreatmentHidden(tr)).map((tr) => tr.slug),
   ];
   return locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
 }
@@ -35,7 +36,7 @@ export async function generateMetadata({
     return { title: `${pick(cat.title, locale)}｜Spring Medical` };
   }
   const tr = getTreatment(slug);
-  if (tr) {
+  if (tr && !isTreatmentHidden(tr)) {
     return {
       title: `${pick(tr.title, locale)}｜Spring Medical`,
       description: pick(tr.summary, locale),
@@ -54,7 +55,7 @@ function CategoryView({
   const cat = getCategory(categoryId)!;
   const items = cat.treatmentIds
     .map((id) => treatments.find((x) => x.id === id))
-    .filter((x): x is Treatment => Boolean(x));
+    .filter((x): x is Treatment => Boolean(x) && !isTreatmentHidden(x as Treatment));
 
   return (
     <PageShell
@@ -259,7 +260,7 @@ export default async function TreatmentSlugPage({
     return <CategoryView locale={locale} categoryId={slug} />;
   }
   const treatment = getTreatment(slug);
-  if (treatment) {
+  if (treatment && !isTreatmentHidden(treatment)) {
     return <DetailView locale={locale} treatment={treatment} />;
   }
   notFound();

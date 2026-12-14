@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/PageShell";
 import { clinicFaqs, faqPage, faqTreatmentIds, type FaqItem } from "@/content/faq";
 import { t } from "@/content/i18n/ui";
-import { getTreatment } from "@/content/treatments/catalog";
+import { getTreatment, isTreatmentHidden } from "@/content/treatments/catalog";
 import { isLocale, locales, pick, type Locale } from "@/lib/i18n";
 import { href } from "@/lib/paths";
 
@@ -57,7 +57,7 @@ export default async function FaqRoute({
 
   const treatmentBlocks = faqTreatmentIds.flatMap((id) => {
     const treatment = getTreatment(id);
-    if (!treatment) return [];
+    if (!treatment || isTreatmentHidden(treatment)) return [];
     return [{ treatment, faqs: treatment.faqs }];
   });
 

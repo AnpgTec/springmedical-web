@@ -28,7 +28,6 @@
 - [M22 光子嫩肤](https://www.springmedical.hk/zh-HK/treatments/m22): 光子嫩肤
 - [Thermage FLX](https://www.springmedical.hk/zh-HK/treatments/thermage): 单极射频提拉紧致
 - [CO₂ Laser](https://www.springmedical.hk/zh-HK/treatments/co2): 二氧化碳激光
-- [无痛激光鼾症治疗](https://www.springmedical.hk/zh-HK/treatments/s21): S21
 - [凹凸洞疤痕修复](https://www.springmedical.hk/zh-HK/treatments/scar-repair): 分型后的疤痕修复
 - [顽固性色素疾病](https://www.springmedical.hk/zh-HK/treatments/pigmentation): 色素治疗
 - [BTL EMTONE](https://www.springmedical.hk/zh-HK/treatments/emtone): 面部胶原枪

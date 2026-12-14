@@ -25,6 +25,8 @@ export type Treatment = {
   image?: string;
   gallery?: string[];
   faqs: TreatmentFaq[];
+  /** When true, the treatment stays in source but is omitted from the site. */
+  hidden?: boolean;
 };
 
 export const treatments: Treatment[] = [
@@ -327,6 +329,8 @@ export const treatments: Treatment[] = [
   },
   {
     id: "s21",
+    // Hidden from the site. Set hidden to false to show it again.
+    hidden: true,
     category: "signature",
     slug: "s21",
     title: { "zh-HK": `S21 激光鼻鼾治療`, "zh-CN": `无痛激光鼾症治疗`, en: `S21 Laser Snoring Treatment` },
@@ -842,10 +846,14 @@ export const treatments: Treatment[] = [
   },
 ];
 
+export function isTreatmentHidden(treatment: Treatment): boolean {
+  return treatment.hidden === true;
+}
+
 export function getTreatment(id: string): Treatment | undefined {
   return treatments.find((t) => t.id === id || t.slug === id);
 }
 
 export function treatmentsByCategory(category: string): Treatment[] {
-  return treatments.filter((t) => t.category === category);
+  return treatments.filter((t) => t.category === category && !isTreatmentHidden(t));
 }

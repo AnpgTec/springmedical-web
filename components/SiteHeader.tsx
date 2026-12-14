@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CartBadge } from "@/components/CartBadge";
-import { treatments } from "@/content/treatments/catalog";
+import { isTreatmentHidden, treatments } from "@/content/treatments/catalog";
 import { treatmentCategories } from "@/content/treatments/categories";
 import { t } from "@/content/i18n/ui";
 import type { Locale } from "@/lib/i18n";
@@ -42,7 +42,7 @@ export function SiteHeader({
           {treatmentCategories.map((cat) => {
             const items = cat.treatmentIds
               .map((id) => treatments.find((x) => x.id === id))
-              .filter(Boolean);
+              .filter((item) => item && !isTreatmentHidden(item));
             const wide = items.length > 6 ? " wide" : "";
             return (
               <div

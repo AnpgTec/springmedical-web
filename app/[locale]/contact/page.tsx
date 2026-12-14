@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { BookingForm } from "@/components/BookingForm";
 import { PageShell } from "@/components/PageShell";
 import { L, siteMeta, t } from "@/content/i18n/ui";
-import { treatments } from "@/content/treatments/catalog";
+import { isTreatmentHidden, treatments } from "@/content/treatments/catalog";
 import { isLocale, locales, pick, type Locale } from "@/lib/i18n";
 
 const MAP_EMBED =
@@ -42,7 +42,7 @@ export default async function ContactPage({
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
-  const options = treatments.map((tr) => ({
+  const options = treatments.filter((tr) => !isTreatmentHidden(tr)).map((tr) => ({
     value: pick(tr.title, locale),
     label: pick(tr.title, locale),
   }));
